@@ -1,0 +1,169 @@
+.project-card.showcase-card {
+  --showcase-depth: clamp(18px, 2.4vw, 34px);
+  --showcase-gutter: clamp(16px, 3vw, 32px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: visible;
+  scroll-margin-top: 22px;
+  background: #111710;
+  border: 1px solid #394631;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px #0005;
+}
+
+.showcase-card:target { outline: 2px solid #c4f46a; outline-offset: 5px; }
+.showcase-heading {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px var(--showcase-gutter);
+  border-bottom: 1px solid #394631;
+}
+.showcase-heading p { color: #a9ba9c; font-size: .8125rem; }
+.showcase-card .showcase-heading h3 { margin: 3px 0 0; font-size: clamp(1.125rem, 2.25vw, 1.875rem); text-wrap: balance; }
+.showcase-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid #536649;
+  border-radius: 8px;
+  color: #d9f7ba;
+  background: #202d1b;
+  font-size: .8125rem;
+  transition: transform 140ms ease-out, background-color 140ms ease;
+}
+.showcase-toggle:hover, .showcase-toggle[aria-expanded="true"] { background: #304526; }
+.showcase-toggle:active { transform: scale(.96); }
+.showcase-toggle svg { width: 19px; height: 19px; }
+
+.showcase-viewport {
+  display: grid;
+  perspective: 1050px;
+  perspective-origin: calc(100% + 180px) -95px;
+  padding: 16px 23px 22px;
+  background: radial-gradient(ellipse at 52% 92%, #0009, transparent 72%);
+}
+.showcase-prism {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--showcase-depth)));
+}
+.showcase-prism::before, .showcase-prism::after, .showcase-top {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.showcase-prism::after {
+  width: calc(2 * var(--showcase-depth));
+  border-block: 1px solid #617254;
+}
+.showcase-prism::after {
+  inset: 0 0 0 auto;
+  transform-origin: right center;
+  transform: rotateY(90deg) translateX(var(--showcase-depth));
+  background: linear-gradient(90deg, #425b36, #1d301c);
+}
+.showcase-top {
+  inset: 0 0 auto;
+  height: calc(2 * var(--showcase-depth));
+  transform-origin: center top;
+  transform: rotateX(90deg) translateY(calc(-1 * var(--showcase-depth)));
+  background: linear-gradient(140deg, #526a44, #31442a);
+  border: 1px solid #6e825b;
+}
+.showcase-cover, .showcase-details {
+  grid-area: 1 / 1;
+  min-width: 0;
+  border: 1px solid #677959;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.showcase-cover {
+  background: #141b13;
+  transform: translateZ(var(--showcase-depth));
+  transition: opacity 420ms ease-in-out, transform 520ms cubic-bezier(.23, 1, .32, 1);
+}
+.showcase-cover .project-visual { height: clamp(185px, 25vw, 300px); }
+.showcase-cover-copy, .showcase-details { padding: 22px var(--showcase-gutter); }
+.showcase-cover-copy > p { color: #c8d5bf; }
+.showcase-card .project-stack { margin-bottom: 0; }
+.showcase-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  background: #e5ead9;
+  color: #283221;
+  opacity: 0;
+  transform: translate3d(0, 12px, var(--showcase-depth));
+  transition: opacity 360ms ease-in-out, transform 500ms cubic-bezier(.23, 1, .32, 1);
+  overflow-wrap: anywhere;
+}
+.showcase-details > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 300ms ease, transform 460ms cubic-bezier(.23, 1, .32, 1);
+}
+.showcase-details > h4 { transform: translateX(-12px); }
+.showcase-details > :nth-child(3) { transform: translateX(12px); }
+.showcase-card[data-face="details"] .showcase-cover {
+  opacity: 0;
+  transform: translate3d(0, -8px, var(--showcase-depth));
+}
+.showcase-card[data-face="details"] .showcase-details {
+  opacity: 1;
+  transform: translateZ(var(--showcase-depth));
+  transition-delay: 200ms;
+}
+.showcase-card[data-face="details"] .showcase-details > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: 320ms;
+}
+.showcase-card[data-face="details"] .showcase-details > :nth-child(2) { transition-delay: 415ms; }
+.showcase-card[data-face="details"] .showcase-details > :nth-child(3) { transition-delay: 510ms; }
+.showcase-card[data-face="details"] .showcase-details > :nth-child(4) { transition-delay: 605ms; }
+.showcase-card .showcase-details:focus-within,
+.showcase-card .showcase-details:focus-within > * { transition: none; }
+.showcase-details > :is(p, ul) { max-width: 65ch; }
+.showcase-details h4 { color: #1e2c18; font-size: clamp(1.25rem, 2.5vw, 2rem); font-weight: 650; line-height: 1.15; text-wrap: balance; }
+.showcase-details ul { list-style: disc; padding-inline-start: 1.15em; }
+.showcase-details li + li { margin-top: 5px; }
+.showcase-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.showcase-details .showcase-links a { min-height: 44px; color: #29431e; text-decoration: underline; text-underline-offset: 4px; }
+.showcase-details .showcase-links a:focus-visible { outline-color: #29431e; }
+
+@media (min-width: 900px) {
+  .domain-section .showcase-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .domain-section .showcase-card:last-child:nth-child(odd) .showcase-cover {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: stretch;
+  }
+  .domain-section .showcase-card:last-child:nth-child(odd) .project-visual { height: 100%; min-height: 260px; }
+  .domain-section .showcase-card:last-child:nth-child(odd) .showcase-cover-copy { align-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-cover, .showcase-details, .showcase-details > * { transition: none !important; }
+  .showcase-toggle:active { transform: none; }
+}
+@media (forced-colors: active) {
+  .showcase-cover-copy > p, .showcase-heading p, .showcase-details h4 { color: CanvasText; }
+  .showcase-details { background: Canvas; }
+}
+@media print {
+  .showcase-card .showcase-prism, .showcase-card .showcase-cover,
+  .showcase-card .showcase-details, .showcase-card .showcase-details > * { display: block; transform: none !important; opacity: 1 !important; }
+  .showcase-card .showcase-toggle, .showcase-prism::after, .showcase-top { display: none; }
+}

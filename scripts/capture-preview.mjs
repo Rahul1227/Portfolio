@@ -1,0 +1,43 @@
+import { chromium } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+
+const origin = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:3000';
+await mkdir('.qa/screenshots', { recursive: true });
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const observations = [];
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(origin, { waitUntil: 'networkidle' });
+  await page.locator('.hero-visual__poster').evaluate(img => img.decode());
+  const pause = page.getByRole('button', { name: 'Pause animation', exact: true });
+  if (await pause.isVisible()) await pause.click();
+  await page.screenshot({ path: '.qa/screenshots/desktop-hero.png' });
+  await page.locator('#about').scrollIntoViewIfNeeded();
+  await page.locator('#about img').evaluate(img => img.decode());
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.screenshot({ path: '.qa/screenshots/desktop-full.png', fullPage: true });
+  observations.push({ viewport: 'desktop', portraitLoaded: await page.locator('.hero-visual__poster').evaluate(img => img.complete && img.naturalWidth > 0), canvasCount: await page.locator('.hero-visual canvas').count(), overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), errors });
+  await page.getByRole('link', { name: 'Resume', exact: true }).first().click();
+  await page.screenshot({ path: '.qa/screenshots/resume-dialog.png' });
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const project = page.locator('#project-aarambh');
+  await project.screenshot({ path: '.qa/screenshots/project-cover.png' });
+  await project.getByRole('button', { name: 'Details: Aarambh' }).click();
+  await project.screenshot({ path: '.qa/screenshots/project-details.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin);
+  await page.screenshot({ path: '.qa/screenshots/mobile-hero.png' });
+  await page.locator('#about').scrollIntoViewIfNeeded();
+  await page.locator('#about img').evaluate(img => img.decode());
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.screenshot({ path: '.qa/screenshots/mobile-full.png', fullPage: true });
+  observations.push({ viewport: 'mobile-390', overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.screenshot({ path: '.qa/screenshots/mobile-320.png', fullPage: true });
+  observations.push({ viewport: 'mobile-320', overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) });
+  await writeFile('.qa/preview-observations.json', JSON.stringify(observations, null, 2));
+  console.log(JSON.stringify(observations));
+} finally { await browser.close(); }

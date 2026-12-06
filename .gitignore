@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.next-audit/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+test-results/
+playwright-report/
+.qa/
+.vercel/
+.openai/

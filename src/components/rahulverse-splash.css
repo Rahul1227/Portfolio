@@ -1,0 +1,57 @@
+.rahulverse-entering { overflow: hidden; }
+.rahulverse-splash {
+  --arcade-ink: #10112b; --arcade-white: #fff2d5; --arcade-cyan: #72e8ed; --arcade-pink: #f47eb4;
+  position: fixed; inset: 0; z-index: 1000; overflow: hidden; isolation: isolate;
+  display: grid; place-items: center; padding: 24px; background: var(--arcade-ink); color: var(--arcade-white);
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  animation: rahulverse-exit 2s linear both; outline: none;
+}
+.rahulverse-splash::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 5; background: repeating-linear-gradient(0deg, #080b1b18 0 1px, transparent 1px 4px); }
+.rahulverse-header, .rahulverse-footer { position: absolute; left: max(24px, 6vw); right: max(24px, 6vw); display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 6; }
+.rahulverse-header { top: max(28px, 5vh); }
+.rahulverse-header > span:last-child { color: #a59ec7; font-size: 9px; line-height: 2; letter-spacing: 0; text-align: right; }
+.arcade-player { color: var(--arcade-cyan); font-size: 11px; line-height: 1.8; }
+.arcade-lives { display: flex; gap: 6px; margin-top: 12px; }
+.arcade-lives > i { display: block; width: 15px; height: 13px; background: var(--arcade-pink); clip-path: polygon(0 0, 40% 0, 40% 20%, 60% 20%, 60% 0, 100% 0, 100% 60%, 80% 60%, 80% 80%, 60% 80%, 60% 100%, 40% 100%, 40% 80%, 20% 80%, 20% 60%, 0 60%); }
+.rahulverse-center { width: 100%; text-align: center; position: relative; z-index: 2; margin-top: -30px; }
+.arcade-rocket { display: block; width: 80px; height: 80px; margin: 0 auto 34px; image-rendering: pixelated; animation: arcade-hover 800ms ease-in-out 2 alternate; }
+.rahulverse-invitation { font-family: inherit; text-transform: uppercase; font-size: clamp(10px, 1.2vw, 14px); line-height: 2; color: #c4bde1; margin-bottom: 22px; letter-spacing: 0; }
+.rahulverse-title { position: relative; display: inline-block; margin: 0; font-family: inherit; font-size: clamp(21px, 4.1vw, 54px); font-weight: 400; line-height: 1.5; letter-spacing: -.035em; color: var(--arcade-white); white-space: nowrap; text-wrap: nowrap; text-shadow: 3px 3px 0 #b35a88, 6px 6px 0 #362454; }
+.rahulverse-title::before, .rahulverse-title::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; text-shadow: none; }
+.rahulverse-title::before { color: var(--arcade-cyan); clip-path: inset(21% 0 55%); animation: rahulverse-glitch-cyan 1.8s steps(1, end) both; }
+.rahulverse-title::after { color: var(--arcade-pink); clip-path: inset(56% 0 18%); animation: rahulverse-glitch-pink 1.8s steps(1, end) both; }
+.rahulverse-loading { width: min(350px, 85%); margin: 36px auto 0; color: var(--arcade-cyan); font-size: 9px; line-height: 2.1; letter-spacing: 0; }
+.rahulverse-track { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; width: 100%; padding: 5px; margin-top: 17px; border: 2px solid #a59ec7; background: #090c20; box-shadow: 4px 4px 0 #06091c; }
+.rahulverse-track > i { display: block; height: 15px; background: var(--arcade-cyan); border-top: 3px solid #b6faff; opacity: .08; animation: arcade-load-block 1ms steps(1, end) both; }
+.rahulverse-loading-end { display: block; margin-top: 19px; font-size: 8px; color: #9c91bf; }
+.arcade-stars { position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(2px 2px at 14% 29%, #72e8ed 98%, transparent), radial-gradient(2px 2px at 77% 24%, #fff2d5 98%, transparent), radial-gradient(2px 2px at 37% 13%, #a59ec7 98%, transparent), radial-gradient(2px 2px at 89% 49%, #a59ec7 98%, transparent), radial-gradient(2px 2px at 7% 64%, #a59ec7 98%, transparent), radial-gradient(2px 2px at 61% 9%, #a59ec7 98%, transparent), radial-gradient(2px 2px at 24% 53%, #a59ec7 98%, transparent), radial-gradient(2px 2px at 68% 64%, #72e8ed 98%, transparent); }
+.arcade-world { position: absolute; z-index: 0; inset: auto 0 0; height: 29%; pointer-events: none; }
+.arcade-world > svg { display: block; position: absolute; bottom: 44%; width: 100%; height: 82%; opacity: .8; }
+.arcade-floor { position: absolute; inset: 38% -30% -90%; background: repeating-linear-gradient(0deg, transparent 0 36px, #70568b42 36px 38px), repeating-linear-gradient(90deg, transparent 0 64px, #70568b42 64px 66px); border-top: 2px solid #9470b460; transform: perspective(160px) rotateX(32deg); transform-origin: top; }
+.rahulverse-footer { bottom: max(24px, env(safe-area-inset-bottom)); }
+.rahulverse-control { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 12px; border: 2px solid #69618e; border-radius: 0; box-shadow: 3px 3px 0 #06091c; background: #15162f; color: #d6cfe9; font: inherit; font-size: 9px; line-height: 1.7; transition: color 150ms ease, border-color 150ms ease; }
+.rahulverse-control:hover { color: var(--arcade-cyan); border-color: var(--arcade-cyan); }.rahulverse-control > span { color: #9589b6; font-size: 8px; margin-left: 2px; }
+.rahulverse-control:focus-visible { outline: 2px solid var(--arcade-cyan); outline-offset: 5px; }
+@keyframes rahulverse-exit { 0%, 90% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; pointer-events: none; } }
+@keyframes rahulverse-exit-static { 0%, 99% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; pointer-events: none; } }
+@keyframes arcade-load-block { from { opacity: .08; } to { opacity: 1; } }
+@keyframes arcade-hover { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+/* Short channel splits suggest an arcade boot, without full-screen flashing. */
+@keyframes rahulverse-glitch-cyan { 0%, 18%, 24%, 66%, 73%, 100% { opacity: 0; transform: none; } 19%, 22% { opacity: 1; transform: translateX(-6px); } 20%, 23% { opacity: .8; transform: translateX(3px); } 67%, 71% { opacity: 1; transform: translateX(5px); } 69%, 72% { opacity: .8; transform: translateX(-3px); } }
+@keyframes rahulverse-glitch-pink { 0%, 19%, 25%, 67%, 74%, 100% { opacity: 0; transform: none; } 20%, 23% { opacity: 1; transform: translateX(6px); } 21%, 24% { opacity: .8; transform: translateX(-3px); } 68%, 72% { opacity: 1; transform: translateX(-5px); } 70%, 73% { opacity: .8; transform: translateX(3px); } }
+@media (max-width: 600px) {
+  .rahulverse-splash { padding: 16px; }.rahulverse-header, .rahulverse-footer { left: 20px; right: 20px; gap: 12px; }.rahulverse-header { top: 25px; }
+  .rahulverse-header > span:last-child { font-size: 7px; }.arcade-player { font-size: 9px; }.arcade-lives > i { width: 12px; height: 11px; }
+  .rahulverse-center { margin-top: -20px; }.arcade-rocket { width: 64px; height: 64px; margin-bottom: 29px; }
+  .rahulverse-invitation { font-size: 10px; margin-bottom: 15px; }.rahulverse-title { font-size: clamp(21px, 5.8vw, 34px); letter-spacing: -.045em; text-shadow: 2px 2px 0 #b35a88, 4px 4px 0 #362454; }
+  .rahulverse-loading { width: min(290px, 90%); margin-top: 28px; font-size: 8px; }.rahulverse-track { gap: 3px; padding: 4px; }.rahulverse-track > i { height: 12px; }.rahulverse-loading-end { font-size: 7px; }
+  .rahulverse-control { font-size: 8px; padding: 8px; gap: 7px; }.rahulverse-control > span { display: none; }.arcade-world { height: 25%; }
+}
+@media (max-height: 540px) { .arcade-rocket { width: 40px; height: 40px; margin-bottom: 12px; }.rahulverse-invitation { margin-bottom: 9px; }.rahulverse-title { font-size: 30px; }.rahulverse-loading { margin-top: 12px; }.rahulverse-loading-end { display: none; }.rahulverse-center { margin-top: 0; }.arcade-world { height: 20%; } }
+@media (prefers-reduced-motion: reduce) {
+  .rahulverse-splash { animation-name: rahulverse-exit-static !important; animation-duration: 2s !important; animation-iteration-count: 1 !important; }
+  .rahulverse-title::before, .rahulverse-title::after { display: none; animation: none !important; }.arcade-rocket { animation: none !important; }
+  .rahulverse-track > i { animation: none !important; opacity: 1; }
+}
+@media (forced-colors: active) { .rahulverse-splash { background: Canvas; color: CanvasText; }.rahulverse-title, .rahulverse-control, .rahulverse-invitation { color: CanvasText; text-shadow: none; }.arcade-world, .arcade-stars, .rahulverse-splash::after, .rahulverse-title::before, .rahulverse-title::after { display: none; } }
+@media print { .rahulverse-splash { display: none; }.rahulverse-entering { overflow: visible; } }

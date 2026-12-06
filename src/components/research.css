@@ -1,0 +1,24 @@
+/* Two evidence-backed AI studies, within the existing portfolio visual system. */
+.research-grid.ai-research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ai-research-card { min-width: 0; display: flex; flex-direction: column; }
+.ai-research-card .interest-label { text-transform: uppercase; line-height: 1.7; }
+.ai-research-card h3 { font-size: clamp(1.65rem, 2.5vw, 2.1rem); line-height: 1.2; overflow-wrap: anywhere; }
+.ai-research-card > .research-subtitle { margin-top: 10px; color: #d3dfc8; font-size: 1rem; line-height: 1.6; }
+.research-finding { margin-top: 25px; padding-top: 21px; border-top: 1px solid #394330; }
+.research-finding h4 { color: #c4f46a; font-size: .875rem; font-weight: 500; }
+.research-finding p { margin-top: 9px; color: #c6d3bc; font-size: 1rem; line-height: 1.8; }
+.research-details { margin-top: 19px; color: #acb99f; }
+.research-details summary { display: list-item; list-style: disclosure-closed; padding-block: 10px; min-height: 44px; font-size: .875rem; color: #c7d8b6; }
+.research-details[open] summary { list-style: disclosure-open; }
+.research-details summary::-webkit-details-marker { display: inline; }
+.research-details p { padding-top: 5px; padding-bottom: 10px; font-size: .9375rem; line-height: 1.8; }
+.ai-research-card .research-tags { margin-top: auto; padding-top: 25px; }
+@media (max-width: 767px) {
+  .research-grid.ai-research-grid { grid-template-columns: 1fr; }
+  .ai-research-card h3 { font-size: 1.75rem; }
+}
+@media (forced-colors: active) {
+  .research-finding { border-color: CanvasText; }
+  .research-finding h4, .research-finding p, .research-details, .research-details summary, .ai-research-card > .research-subtitle { color: CanvasText; }
+}
+@media print { .research-details > * { display: block; } }

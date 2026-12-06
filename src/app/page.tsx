@@ -1,0 +1,89 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { profile, internships, education, skillGroups, researchInterests } from '@/content';
+import { getProjectsByCategory } from '@/lib/content';
+import type { Category } from '@/content/types';
+import HeroVisual from '@/components/hero/hero-visual';
+import ProjectCard from '@/components/project-card';
+import ResearchCard from '@/components/research-card';
+import { ResumeLink } from '@/components/resume';
+import { Icon } from '@/components/icons';
+import { siteOrigin } from '@/lib/site';
+import DisciplineScene from '@/components/discipline-scene';
+import WhyHireMe from '@/components/why-hire-me';
+
+export const metadata = { alternates: { canonical: '/' } };
+
+const specializations: { id: Category; title: string; icon: 'code' | 'blockchain' | 'ai' }[] = [
+  { id: 'full-stack', title: 'Full-stack', icon: 'code' },
+  { id: 'blockchain', title: 'Blockchain', icon: 'blockchain' },
+  { id: 'ai-ml', title: 'AI & machine learning', icon: 'ai' },
+];
+
+export default function Home() {
+  const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: siteOrigin(), email: `mailto:${profile.email}`, sameAs: [profile.github, profile.linkedin], alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Kalinga Institute of Industrial Technology' }] };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
+    <section id="home" tabIndex={-1} className="hero-section page-container">
+      <div className="hero-copy">
+        <div className="hero-eyebrow"><span className="small-rule" />SOFTWARE ENGINEER</div>
+        <h1>Rahul Yadav<span>.</span></h1>
+        <p className="hero-headline">Full-stack. AI.<br /><span>Blockchain.</span></p>
+        <p className="hero-education"><span className="education-mark" aria-hidden="true"><Icon name="book" /></span> M.Tech, Computer Science <span className="hero-education-dot">·</span> <strong>IIT Roorkee</strong></p>
+        <div className="hero-actions flex flex-wrap items-center gap-3"><ResumeLink><Icon name="download" />Resume</ResumeLink><a href="#full-stack" className="button button-secondary">Explore my work</a></div>
+        <div className="hero-socials flex items-center gap-6"><a href={profile.github} className="social-link"><Icon name="github" />GitHub</a><a href={profile.linkedin} className="social-link"><Icon name="linkedin" />LinkedIn</a></div>
+      </div>
+      <div className="hero-art"><HeroVisual /></div>
+    </section>
+
+    <section id="disciplines" tabIndex={-1} className="section page-container disciplines-section">
+      <div className="section-heading"><h2>Focus areas</h2></div>
+      <div className="discipline-grid">
+        <a className="discipline-card" href="#full-stack"><DisciplineScene kind="stack" /><h3>Full-stack engineering</h3></a>
+        <a className="discipline-card" href="#blockchain"><DisciplineScene kind="chain" /><h3>Blockchain systems</h3></a>
+        <a className="discipline-card" href="#ai-ml"><DisciplineScene kind="intelligence" /><h3>AI</h3></a>
+        <a className="discipline-card" href="#research"><DisciplineScene kind="research" /><h3>Research</h3></a>
+      </div>
+    </section>
+
+    <section id="internships" tabIndex={-1} className="section page-container internships-section">
+      <div className="section-heading"><h2>Experience</h2></div>
+      <div className="experience-list">{internships.map(experience => <article className="experience-row" key={experience.id}>
+        <div className="experience-period"><span>{experience.period}</span><span>{experience.location}</span></div>
+        <div className={`company-mark company-${experience.id}`} aria-hidden="true">{experience.mark}</div>
+        <details className="experience-details" name="experience" open={experience.id === 'nethermind'}>
+          <summary><h3>{experience.company}<span className="experience-role">{experience.role}</span></h3><span className="details-toggle" aria-hidden="true">+</span></summary>
+          <div className="experience-body"><p>{experience.summary}</p><ul>{experience.contributions.map(contribution => <li key={contribution}>{contribution}</li>)}</ul><div className="tag-list flex flex-wrap gap-2">{experience.stack.map(tech => <span key={tech}>{tech}</span>)}</div></div>
+        </details>
+      </article>)}</div>
+    </section>
+
+    <div className="work-intro page-container"><h2>Projects</h2></div>
+    {specializations.map(domain => {
+      const selected = getProjectsByCategory(domain.id).filter(project => project.primaryCategory === domain.id);
+      return <section key={domain.id} id={domain.id} tabIndex={-1} className={`section page-container domain-section domain-${domain.id}`}>
+        <div className="domain-heading"><div className="domain-symbol" aria-hidden="true"><Icon name={domain.icon} /></div><h2>{domain.title}</h2></div>
+        <div className="project-grid">{selected.map(project => <ProjectCard key={project.id} project={project} />)}</div>
+      </section>;
+    })}
+
+    <section id="research" tabIndex={-1} className="section page-container research-section">
+      <div className="section-heading"><h2>Research</h2></div>
+      <div className="project-grid research-project-grid">{researchInterests.map(research => <ResearchCard research={research} key={research.id} />)}</div>
+      <p className="research-footnote">AI research at IIT Roorkee, guided by Prof. Durga Toshniwal.</p>
+    </section>
+
+    <WhyHireMe />
+
+    <section id="about" tabIndex={-1} className="section page-container about-section">
+      <div className="about-photo"><Image src="/images/rahul-portrait.webp" alt="Rahul Yadav in a blue suit" width={560} height={640} sizes="(max-width: 767px) 90vw, 350px" /></div>
+      <div className="about-copy"><h2>About</h2><p>{profile.about}</p><a href={`mailto:${profile.email}`} className="text-link">Get in touch</a></div>
+    </section>
+
+    <section id="education" tabIndex={-1} className="section page-container education-section"><div className="compact-section-heading"><h2>Education</h2></div><div className="education-grid">{education.map(item => <article className="education-card" key={item.id}><div className="education-card-top"><span className="school-symbol" aria-hidden="true"><Icon name="book" /></span><span>{item.period}</span></div><h3>{item.shortName}</h3><p className="education-degree">{item.degree}</p>{item.grade && <span className="education-grade">{item.grade}</span>}</article>)}</div></section>
+
+    <section id="skills" tabIndex={-1} className="section page-container skills-section"><div className="compact-section-heading"><h2>Skills</h2></div><div className="skills-grid">{skillGroups.map(group => <div className="skill-group" key={group.id}><h3>{group.title}</h3><div className="flex flex-wrap gap-2">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></div>)}</div></section>
+
+    <section id="contact" tabIndex={-1} className="contact-section page-container"><h2>Let’s talk<span>.</span></h2><a href={`mailto:${profile.email}`} className="contact-email">{profile.email}</a><div className="contact-actions flex flex-wrap items-center justify-center gap-4"><a href={profile.github} className="button button-secondary"><Icon name="github" />GitHub</a><a href={profile.linkedin} className="button button-secondary"><Icon name="linkedin" />LinkedIn</a><ResumeLink className="button button-quiet" /></div><Link href="#home" className="back-to-top">Back to top</Link></section>
+  </>;
+}
