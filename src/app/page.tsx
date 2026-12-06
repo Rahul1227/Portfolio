@@ -22,6 +22,10 @@ const specializations: { id: Category; title: string; icon: 'code' | 'blockchain
 
 export default function Home() {
   const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: siteOrigin(), email: `mailto:${profile.email}`, sameAs: [profile.github, profile.linkedin], alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Kalinga Institute of Industrial Technology' }] };
+  const projectSections = specializations.map(domain => ({
+    ...domain,
+    projects: getProjectsByCategory(domain.id).filter(project => project.primaryCategory === domain.id),
+  }));
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
     <section id="home" tabIndex={-1} className="hero-section page-container">
@@ -59,11 +63,15 @@ export default function Home() {
     </section>
 
     <div className="work-intro page-container"><h2>Projects</h2></div>
-    {specializations.map(domain => {
-      const selected = getProjectsByCategory(domain.id).filter(project => project.primaryCategory === domain.id);
+    {projectSections.map((domain, sectionIndex) => {
+      const precedingRowCount = projectSections.slice(0, sectionIndex).reduce((total, section) => total + section.projects.length, 0);
       return <section key={domain.id} id={domain.id} tabIndex={-1} className={`section page-container domain-section domain-${domain.id}`}>
         <div className="domain-heading"><div className="domain-symbol" aria-hidden="true"><Icon name={domain.icon} /></div><h2>{domain.title}</h2></div>
-        <div className="project-grid">{selected.map(project => <ProjectCard key={project.id} project={project} />)}</div>
+        <div className="project-grid project-rows">
+          {domain.projects.map((project, rowIndex) => (
+            <ProjectCard key={project.id} project={project} reverse={(precedingRowCount + rowIndex) % 2 === 1} />
+          ))}
+        </div>
       </section>;
     })}
 

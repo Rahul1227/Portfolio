@@ -30,6 +30,54 @@ test('every published project appears once and its details open in place', async
   }
 });
 
+test('project rows alternate on desktop, stack on mobile, and reveal the full tech stack', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: isMobile ? 'reduce' : 'no-preference' });
+  await page.goto('/');
+  const rows = page.locator('.domain-section .project-row');
+  const first = rows.first();
+  const second = rows.nth(1);
+  await first.scrollIntoViewIfNeeded();
+
+  const getLayout = (row: typeof first) => row.evaluate(element => {
+    const cover = element.querySelector('.project-row-cover')!.getBoundingClientRect();
+    const summary = element.querySelector('.project-row-summary')!.getBoundingClientRect();
+    return { coverLeft: cover.right <= summary.left + 1, coverRight: summary.right <= cover.left + 1,
+      coverAbove: cover.bottom <= summary.top + 1, top: element.getBoundingClientRect().top,
+      bottom: element.getBoundingClientRect().bottom };
+  });
+  const firstLayout = await getLayout(first);
+  const secondLayout = await getLayout(second);
+  expect(secondLayout.top).toBeGreaterThanOrEqual(firstLayout.bottom);
+  if (isMobile) {
+    expect(firstLayout.coverAbove && secondLayout.coverAbove).toBe(true);
+  } else {
+    expect(firstLayout.coverLeft && secondLayout.coverRight).toBe(true);
+  }
+
+  const project = projects.find(item => item.slug === 'researchbuddy')!;
+  const row = page.locator('#project-researchbuddy');
+  const toggle = row.getByRole('button', { name: `Details: ${project.title}` });
+  if (isMobile) {
+    await toggle.tap();
+  } else {
+    await row.locator('.project-row-cover').hover();
+  }
+  await expect(row).toHaveAttribute('data-expanded', 'true');
+  const stack = row.locator('.project-row-tags');
+  await expect(stack).toBeVisible();
+  for (const tech of project.stack) {
+    await expect(stack.getByText(tech, { exact: true })).toBeVisible();
+  }
+  if (isMobile) {
+    await row.getByRole('button', { name: `Show cover: ${project.title}` }).tap();
+  } else {
+    await stack.hover();
+    await expect(row).toHaveAttribute('data-expanded', 'true');
+    await page.mouse.move(1, 1);
+  }
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('experience accordions keep text contained and selected work below them', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -282,6 +330,9 @@ test('core navigation and PDFs remain available without JavaScript', async ({ br
     await researchHeading.scrollIntoViewIfNeeded();
     await expect(researchHeading).toBeVisible();
     expect(await researchHeading.evaluate(element => Number(getComputedStyle(element).opacity))).toBe(1);
+    const project = page.locator('#project-researchbuddy');
+    await expect(project.getByRole('heading', { name: 'Tech stack' })).toBeVisible();
+    await expect(project.getByRole('link', { name: 'Source code' })).toBeVisible();
     await page.getByRole('link', { name: 'Resume', exact: true }).first().click();
     await expect(page).toHaveURL(/\/resume\/?$/);
     const pdfs = page.locator('a[href^="/resumes/"]');

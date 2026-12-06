@@ -10,7 +10,7 @@ const revealSelector = [
   '.skill-group', '.about-photo', '.about-copy', '.contact-section > h2',
   '.contact-section > p', '.contact-email', '.contact-actions',
 ].join(',');
-const cardSelector = '.project-card:not(.showcase-card), .research-card, .education-card';
+const cardSelector = '.project-card:not(.showcase-card, .project-row), .research-card, .education-card';
 
 /** Progressive enhancement: content is visible until observers are installed. */
 export default function ScrollExperience() {
