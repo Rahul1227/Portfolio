@@ -6,7 +6,7 @@ import ProjectRow from './project-row';
 import { ProjectVisual } from './project-visual';
 
 export default function ProjectCard({ project, reverse = false }: { project: Project; reverse?: boolean }) {
-  const { caseStudy, environment, live, repository, role, stack, summary, title, year } = project;
+  const { caseStudy, environment, live, repository, role, stack, subtitle, summary, title, year } = project;
   const id = `project-${project.slug}`;
 
   return (
@@ -17,6 +17,7 @@ export default function ProjectCard({ project, reverse = false }: { project: Pro
         <h3 id={`${id}-title`}>
           <Link href={projectPath(project.slug)} className="project-case-link" prefetch={false}>{title}</Link>
         </h3>
+        <p className="project-row-subtitle">{subtitle}</p>
         <p className="project-row-intro">{summary}</p>
       </>}>
       <div className="project-row-part project-row-overview">

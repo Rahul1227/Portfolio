@@ -15,6 +15,7 @@ export default function ProjectRow({ id, title, reverse, cover, summary, childre
   const [view, setView] = useState<'closed' | 'preview' | 'pinned'>('closed');
   const expanded = view !== 'closed';
   const pinned = view === 'pinned';
+  const row = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const details = useRef<HTMLDivElement>(null);
 
@@ -34,7 +35,7 @@ export default function ProjectRow({ id, title, reverse, cover, summary, childre
   }, [expanded]);
 
   return (
-    <article id={id} className="project-card project-row"
+    <article ref={row} id={id} className="project-card project-row"
       data-reverse={reverse} data-expanded={expanded} aria-labelledby={`${id}-title`}
       onPointerEnter={event => {
         if (event.pointerType === 'mouse' && window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches) {
@@ -49,7 +50,12 @@ export default function ProjectRow({ id, title, reverse, cover, summary, childre
           <button ref={toggle} type="button" className="project-row-toggle"
             aria-expanded={expanded} aria-controls={`${id}-details`}
             aria-label={`${pinned ? 'Show cover' : 'Details'}: ${title}`}
-            onClick={() => setView(current => current === 'pinned' ? 'closed' : 'pinned')}>
+            onClick={() => {
+              setView(pinned ? 'closed' : 'pinned');
+              if (!pinned && window.matchMedia('(min-width: 960px)').matches) {
+                row.current?.scrollIntoView({ block: 'start' });
+              }
+            }}>
             <Icon name="layers" />
             <span>{pinned ? 'Show cover' : 'Details'}</span>
           </button>

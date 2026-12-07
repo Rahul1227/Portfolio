@@ -83,6 +83,31 @@ test('project rows alternate on desktop, stack on mobile, and reveal the full te
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
+test('every expanded project fits on a 1280 × 720 laptop with a 30/70 cover split', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Laptop layout only');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.rahulverse-splash')).toHaveCount(0);
+  await expect(page.locator('#main')).toHaveJSProperty('inert', false);
+
+  for (const project of projects.filter(item => item.editorialStatus === 'published')) {
+    const row = page.locator(`#project-${project.slug}`);
+    await expect(row.getByText(project.subtitle, { exact: true })).toBeVisible();
+    await row.getByRole('button', { name: `Details: ${project.title}` }).click();
+    await expect(row.getByRole('heading', { name: 'Tech stack' })).toBeVisible();
+    await expect(row, project.slug).toBeInViewport({ ratio: 1 });
+    const coverShare = await row.evaluate(element => {
+      const cover = element.querySelector('.project-row-cover')!.getBoundingClientRect().width;
+      const summary = element.querySelector('.project-row-summary')!.getBoundingClientRect().width;
+      return cover / (cover + summary);
+    });
+    expect(coverShare, project.slug).toBeCloseTo(0.3, 2);
+    await page.keyboard.press('Escape');
+    await expect(row).toHaveAttribute('data-expanded', 'false');
+  }
+});
+
 test('experience accordions keep text contained and selected work below them', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');

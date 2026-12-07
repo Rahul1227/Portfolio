@@ -1,6 +1,8 @@
 .project-card.project-row {
-  --project-row-gap: clamp(10px, 1.5vw, 18px);
-  --project-row-padding: clamp(18px, 3vw, 36px);
+  --project-row-gap: clamp(8px, 1.2vw, 14px);
+  --project-row-padding: clamp(14px, 1.55vw, 22px);
+  --cover-width: minmax(0, 2fr);
+  --summary-width: minmax(0, 3fr);
   --project-row-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative;
   padding: var(--project-row-gap);
@@ -16,14 +18,14 @@
 .project-row-main {
   display: grid;
   grid-template-areas: 'cover summary';
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: var(--cover-width) var(--summary-width);
   position: relative;
   gap: var(--project-row-gap);
 }
 
 .project-row[data-reverse="true"] .project-row-main {
   grid-template-areas: 'summary cover';
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-columns: var(--summary-width) var(--cover-width);
 }
 
 .project-row-cover, .project-row-summary, .project-row-part {
@@ -34,14 +36,18 @@
 
 .project-row-cover {
   grid-area: cover;
-  display: grid;
+  position: relative;
+  min-height: clamp(150px, 16vw, 200px);
   overflow: hidden;
   transform-origin: center;
 }
 
 .project-row-cover .project-visual {
-  height: auto;
-  min-height: clamp(210px, 27vw, 318px);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
   border: 0;
 }
 
@@ -57,13 +63,14 @@
 
 .project-card.project-row h3 {
   margin: 3px 0 0;
-  font-size: clamp(1.6rem, 3.3vw, 2.6rem);
+  font-size: clamp(1.35rem, 2.15vw, 1.9rem);
   line-height: 1.14;
   text-wrap: balance;
 }
 
 .project-row-year { color: #b9c9a9; font-size: .8125rem; font-weight: 550; }
-.project-row-intro { max-width: 44ch; margin-top: 12px; color: #d5e0cb; }
+.project-row-subtitle { margin-top: 6px; color: #e4efd9; font-size: .875rem; font-weight: 600; line-height: 1.4; }
+.project-row-intro { max-width: 62ch; margin-top: 5px; color: #d5e0cb; font-size: .9375rem; line-height: 1.45; }
 .project-case-link { text-decoration: underline; text-underline-offset: .16em; text-decoration-color: #637a51; }
 .project-case-link:hover { text-decoration-color: currentColor; }
 
@@ -72,7 +79,7 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-top: 21px;
+  margin-top: 10px;
   padding: 0 12px;
   border: 1px solid #617751;
   border-radius: 7px;
@@ -100,7 +107,7 @@
 .project-row-parts {
   display: grid;
   grid-template-areas: 'stack overview';
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: var(--cover-width) var(--summary-width);
   align-content: start;
   gap: var(--project-row-gap);
   min-height: 0;
@@ -109,7 +116,7 @@
 
 .project-row[data-reverse="true"] .project-row-parts {
   grid-template-areas: 'overview stack';
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-columns: var(--summary-width) var(--cover-width);
 }
 
 .project-row-part {
@@ -118,6 +125,8 @@
   padding: var(--project-row-padding);
   background: #172016;
   color: #d5e0cb;
+  font-size: .9375rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
@@ -134,7 +143,7 @@
 .project-row-stack { grid-area: stack; }
 
 .project-row-part h4 {
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   color: #ecf5e5;
   font-size: clamp(1.05rem, 1.75vw, 1.25rem);
   font-weight: 650;
@@ -144,8 +153,8 @@
 
 .project-row-contributions {
   display: grid;
-  gap: 6px;
-  margin-top: 12px;
+  gap: 4px;
+  margin-top: 8px;
   padding-inline-start: 1.125em;
   list-style: disc;
   font-size: .875rem;
@@ -166,13 +175,20 @@
 .project-row-metadata {
   display: grid;
   gap: 7px;
-  margin-top: 17px;
+  margin-top: 10px;
   font-size: .875rem;
 }
 
 .project-row-metadata dt { color: #b9c9a9; font-weight: 600; }
-.project-row-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; }
+.project-row-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
 .project-row-links a { gap: 6px; }
+
+@media (min-width: 960px) {
+  .project-card.project-row {
+    --cover-width: minmax(0, 3fr);
+    --summary-width: minmax(0, 7fr);
+  }
+}
 
 @media (max-width: 719px) {
   .project-card.project-row .project-row-main {
