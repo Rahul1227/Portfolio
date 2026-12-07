@@ -21,3 +21,7 @@ export const navigation = [
   { id: 'ai-ml', label: 'AI/ML' },
   { id: 'research', label: 'Research' },
 ] as const;
+
+export function sitePath(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
+}

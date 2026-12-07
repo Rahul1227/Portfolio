@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { resumes } from '@/content/resumes';
+import { sitePath } from '@/lib/site';
 import { Icon } from './icons';
 
 // A link can hydrate before the dialog's effect installs its event listener.
 let pendingResumeTrigger: HTMLElement | null = null;
 
 export function ResumeLink({ children = 'Resume', className = 'button button-primary' }: { children?: React.ReactNode; className?: string }) {
-  return <a href="/resume" className={className} onClick={event => {
+  return <a href={sitePath('/resume')} className={className} onClick={event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     pendingResumeTrigger = event.currentTarget;
@@ -68,8 +69,8 @@ export default function ResumeDialog() {
       </label>)}
     </fieldset>
     <div className="dialog-actions flex flex-wrap gap-3">
-      <a href={resume.path} target="_blank" rel="noopener noreferrer" className="button button-primary">View Resume <span className="sr-only">PDF in a new tab</span></a>
-      <a href={resume.path} download={resume.downloadName} className="button button-secondary"><Icon name="download" />Download PDF</a>
+      <a href={sitePath(resume.path)} target="_blank" rel="noopener noreferrer" className="button button-primary">View Resume <span className="sr-only">PDF in a new tab</span></a>
+      <a href={sitePath(resume.path)} download={resume.downloadName} className="button button-secondary"><Icon name="download" />Download PDF</a>
     </div>
   </dialog>;
 }

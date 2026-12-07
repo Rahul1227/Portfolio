@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { sitePath } from "@/lib/site";
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { orbitSkills } from "@/content/orbit-skills";
@@ -147,7 +148,7 @@ export default function HeroVisual() {
       <div className="hero-visual__sculpture" aria-hidden="true">{sceneReady && eligible && <SceneBoundary><OrbitalScene active={animate} /></SceneBoundary>}</div>
       <div className="hero-visual__pedestal" aria-hidden="true"><i /><i /></div>
       <div className="hero-visual__portrait" aria-hidden="true">
-        <Image src="/images/avatar-poster.webp" alt="" width={640} height={960} loading="eager" fetchPriority="high" sizes="(max-width: 639px) 64vw, (max-width: 1023px) 300px, 350px" className="hero-visual__poster" />
+        <Image src={sitePath("/images/avatar-poster.webp")} alt="" width={640} height={960} loading="eager" fetchPriority="high" sizes="(max-width: 639px) 64vw, (max-width: 1023px) 300px, 350px" className="hero-visual__poster" />
       </div>
       <div className="hero-visual__ground" aria-hidden="true" />
     </div>

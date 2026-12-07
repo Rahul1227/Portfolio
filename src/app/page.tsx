@@ -8,11 +8,11 @@ import ProjectCard from '@/components/project-card';
 import ResearchCard from '@/components/research-card';
 import { ResumeLink } from '@/components/resume';
 import { Icon } from '@/components/icons';
-import { siteOrigin } from '@/lib/site';
+import { siteOrigin, sitePath } from '@/lib/site';
 import DisciplineScene from '@/components/discipline-scene';
 import WhyHireMe from '@/components/why-hire-me';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = { alternates: { canonical: sitePath('/') } };
 
 const specializations: { id: Category; title: string; icon: 'code' | 'blockchain' | 'ai' }[] = [
   { id: 'full-stack', title: 'Full-stack', icon: 'code' },
@@ -84,7 +84,7 @@ export default function Home() {
     <WhyHireMe />
 
     <section id="about" tabIndex={-1} className="section page-container about-section">
-      <div className="about-photo"><Image src="/images/rahul-portrait.webp" alt="Rahul Yadav in a blue suit" width={560} height={640} sizes="(max-width: 767px) 90vw, 350px" /></div>
+      <div className="about-photo"><Image src={sitePath('/images/rahul-portrait.webp')} alt="Rahul Yadav in a blue suit" width={560} height={640} sizes="(max-width: 767px) 90vw, 350px" /></div>
       <div className="about-copy"><h2>About</h2><p>{profile.about}</p><a href={`mailto:${profile.email}`} className="text-link">Get in touch</a></div>
     </section>
 

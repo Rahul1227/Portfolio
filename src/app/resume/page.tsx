@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { resumes } from '@/content/resumes';
+import { sitePath } from '@/lib/site';
 import { Icon } from '@/components/icons';
 
-export const metadata: Metadata = { title: 'Resume', description: 'Software engineering, full-stack, blockchain, and AI/ML Resume PDFs for Rahul Yadav.', alternates: { canonical: '/resume' } };
+export const metadata: Metadata = { title: 'Resume', description: 'Software engineering, full-stack, blockchain, and AI/ML Resume PDFs for Rahul Yadav.', alternates: { canonical: sitePath('/resume') } };
 
 export default function ResumePage() {
-  return <div className="detail-page page-container resume-page"><Link href="/" className="detail-breadcrumb">Rahul Yadav / Resume</Link><h1>Resume</h1><p className="resume-page-intro">Choose a focus.</p><div className="resume-directory">{resumes.map(resume => <article key={resume.id} className="resume-directory-card"><div className="flex flex-wrap items-center gap-3"><h2>{resume.label}</h2>{resume.recommended && <span className="recommended">Recommended</span>}</div><p>{resume.description}</p><div className="flex flex-wrap gap-3"><a href={resume.path} target="_blank" rel="noopener noreferrer" className="button button-primary">View Resume<span className="sr-only"> PDF in a new tab</span></a><a href={resume.path} download={resume.downloadName} className="button button-secondary"><Icon name="download" />Download PDF</a></div></article>)}</div></div>;
+  return <div className="detail-page page-container resume-page"><Link href="/" className="detail-breadcrumb">Rahul Yadav / Resume</Link><h1>Resume</h1><p className="resume-page-intro">Choose a focus.</p><div className="resume-directory">{resumes.map(resume => <article key={resume.id} className="resume-directory-card"><div className="flex flex-wrap items-center gap-3"><h2>{resume.label}</h2>{resume.recommended && <span className="recommended">Recommended</span>}</div><p>{resume.description}</p><div className="flex flex-wrap gap-3"><a href={sitePath(resume.path)} target="_blank" rel="noopener noreferrer" className="button button-primary">View Resume<span className="sr-only"> PDF in a new tab</span></a><a href={sitePath(resume.path)} download={resume.downloadName} className="button button-secondary"><Icon name="download" />Download PDF</a></div></article>)}</div></div>;
 }
