@@ -174,7 +174,7 @@ test('primary navigation retains order and reaches the requested section', async
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Rahul');
   if (isMobile) await page.getByText('Explore', { exact: true }).click();
   const primary = page.getByRole('navigation', { name: 'Primary' }).filter({ visible: true });
-  await expect(primary.getByRole('link')).toHaveText(navLabels);
+  await expect(primary.getByRole('link')).toHaveText(isMobile ? [...navLabels, 'Let’s connect'] : navLabels);
   for (const [index, label] of ['Research', 'Home', 'Research'].entries()) {
     if (isMobile && index > 0) await page.getByText('Explore', { exact: true }).click();
     await primary.getByRole('link', { name: label, exact: true }).click();
@@ -182,10 +182,40 @@ test('primary navigation retains order and reaches the requested section', async
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(page.locator(`#${id}`)).toBeInViewport();
   }
+  if (isMobile) await page.getByText('Explore', { exact: true }).click();
+  await page.getByRole('link', { name: 'Let’s connect', exact: true }).click();
+  await expect(page).toHaveURL(/#contact$/);
+  const contact = page.locator('#contact');
+  await expect(contact.getByRole('heading', { name: /Let’s talk/ })).toBeInViewport({ ratio: 1 });
+  await expect(contact.getByRole('link', { name: /@gmail\.com/ })).toBeInViewport({ ratio: 1 });
+  await expect(contact.getByRole('link', { name: 'LinkedIn' })).toBeInViewport({ ratio: 1 });
+  await expect(contact).toBeFocused();
+  if (isMobile) await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open', '');
   await page.goto('/#research');
   await expect(page.locator('#research')).toBeInViewport();
   const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
   expect(noOverflow).toBe(true);
+});
+
+test('the contact section fits after a jump on a short screen without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 400 } });
+  try {
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.getByText('Explore', { exact: true }).click();
+    await page.getByRole('link', { name: 'Let’s connect', exact: true }).click();
+    await expect(page).toHaveURL(/#contact$/);
+    const contact = page.locator('#contact');
+    await expect(contact).toBeInViewport({ ratio: 1 });
+    const email = contact.getByRole('link', { name: /@gmail\.com/ });
+    const linkedIn = contact.getByRole('link', { name: 'LinkedIn' });
+    await expect(email).toHaveAttribute('href', /^mailto:/);
+    await expect(linkedIn).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\//);
+    await email.click({ trial: true });
+    await linkedIn.click({ trial: true });
+  } finally {
+    await context.close();
+  }
 });
 
 test('published case studies have crawlable links, unique metadata and direct entry', async ({ page, request }) => {

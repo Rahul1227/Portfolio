@@ -7,8 +7,7 @@ import './scroll-experience.css';
 const revealSelector = [
   '.section-heading', '.compact-section-heading', '.domain-heading', '.work-intro',
   '.experience-row', '.project-card', '.research-card', '.education-card',
-  '.skill-group', '.about-photo', '.about-copy', '.contact-section > h2',
-  '.contact-section > p', '.contact-email', '.contact-actions',
+  '.skill-group', '.about-photo', '.about-copy',
 ].join(',');
 const cardSelector = '.project-card:not(.showcase-card, .project-row), .research-card, .education-card';
 

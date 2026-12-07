@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: 'Rahul Yadav',
   firstName: 'Rahul',
   title: 'Software engineer. Curious by design.',
-  degree: 'M.Tech in Computer Science and Engineering',
+  degree: 'Master’s in Computer Science and Engineering',
   institution: 'IIT Roorkee',
   location: 'Roorkee, India',
   intro: 'I build full-stack applications, AI agents, and blockchain security tools — taking ideas from a first principle to a working product.',
@@ -12,7 +12,7 @@ export const profile: Profile = {
   email: 'rahulydv1227@gmail.com',
   github: 'https://github.com/Rahul1227',
   linkedin: 'https://www.linkedin.com/in/rahul-yadav1227',
-  highlights: ['M.Tech · IIT Roorkee', 'Full-stack engineering', 'AI agents & blockchain'],
+  highlights: ['Master’s studies · IIT Roorkee', 'Full-stack engineering', 'AI agents & blockchain'],
 };
 
 export const internships: Internship[] = [
@@ -67,7 +67,7 @@ export const education: Education[] = [
     id: 'iit-roorkee',
     institution: 'Indian Institute of Technology Roorkee',
     shortName: 'IIT Roorkee',
-    degree: 'M.Tech · Computer Science and Engineering',
+    degree: profile.degree,
     period: '2025 — Present',
     location: 'Roorkee, India',
     detail: 'Graduate study in computer science, alongside hands-on work in software systems, AI agents, and blockchain engineering.',
@@ -99,7 +99,7 @@ export const researchInterests: ResearchInterest[] = [
     id: 'scrap',
     title: 'SCRAP',
     subtitle: 'Sub-Call Reliability via Aggregated Populations',
-    kind: 'M.Tech dissertation · Stage I',
+    kind: 'Master’s dissertation · Stage I',
     description: 'Can several candidate answers make a recursive language model’s verification more reliable? I built a prototype connecting an RLM controller to an RSA verifier through a local proxy. Three candidates and a synthesis round produce an aggregated sub-answer, supported by source checks and a majority guard.',
     findingLabel: 'Preliminary result',
     finding: 'In a 12-question SQuAD v1.1 pilot, SCRAP achieved 11/12 exact matches, compared with 9/12 for both RLM and standalone RSA.',

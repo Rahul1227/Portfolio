@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { navigation, sitePath } from '@/lib/site';
@@ -42,28 +42,34 @@ export default function Navigation() {
     return () => { document.removeEventListener('keydown', close); document.removeEventListener('pointerdown', outside); };
   }, []);
 
+  function followSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (disclosure.current) disclosure.current.open = false;
+    if (pathname === '/') {
+      setActive(id);
+      requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
+    }
+  }
+
+  const contactHref = sitePath('/#contact');
   const links = navigation.map(item => <a
     key={item.id} href={sitePath(`/#${item.id}`)}
     aria-current={pathname === '/' && active === item.id ? 'location' : undefined}
     className={`nav-link ${pathname === '/' && active === item.id ? 'is-active' : ''}`}
-    onClick={event => {
-      // Preserve browser new-tab/window behavior and leave focus at the source.
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      if (disclosure.current) disclosure.current.open = false;
-      if (pathname === '/') {
-        setActive(item.id);
-        requestAnimationFrame(() => document.getElementById(item.id)?.focus({ preventScroll: true }));
-      }
-    }}
+    onClick={event => followSection(event, item.id)}
   >{item.label}</a>);
 
   return <header className="site-header">
     <Link href="/#home" className="wordmark" aria-label="ry. — Rahul Yadav home">ry<span>.</span></Link>
-    <nav aria-label="Primary" className="floating-nav desktop-nav">{links}</nav>
+    <nav aria-label="Primary" className="floating-nav desktop-nav">{links}
+      <a href={contactHref} className="nav-link tablet-contact" onClick={event => followSection(event, 'contact')}>Let’s connect</a>
+    </nav>
     <details className="floating-nav mobile-nav" ref={disclosure}>
       <summary>Explore <span className="menu-lines" aria-hidden="true"><i /><i /></span></summary>
-      <nav aria-label="Primary" className="mobile-nav-links">{links}</nav>
+      <nav aria-label="Primary" className="mobile-nav-links">{links}
+        <a href={contactHref} className="nav-link mobile-contact" onClick={event => followSection(event, 'contact')}>Let’s connect</a>
+      </nav>
     </details>
-    <Link href="/#contact" prefetch={false} className="header-contact">Let’s connect<span aria-hidden="true"> ·</span></Link>
+    <a href={contactHref} className="header-contact" onClick={event => followSection(event, 'contact')}>Let’s connect</a>
   </header>;
 }

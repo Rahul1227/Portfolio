@@ -56,8 +56,8 @@ export default function Home() {
       <div className="hero-copy">
         <div className="hero-eyebrow"><span className="small-rule" />SOFTWARE ENGINEER</div>
         <h1>Rahul Yadav<span>.</span></h1>
-        <p className="hero-headline">Full-stack. AI.<br /><span>Blockchain.</span></p>
-        <p className="hero-education"><span className="education-mark" aria-hidden="true"><Icon name="book" /></span> M.Tech, Computer Science <span className="hero-education-dot">·</span> <strong>IIT Roorkee</strong></p>
+        <p className="hero-headline">Full-stack · AI · <span>Blockchain</span></p>
+        <p className="hero-education"><span className="education-mark" aria-hidden="true"><Icon name="book" /></span><span>{profile.degree} <span className="hero-education-affiliation"><span className="hero-education-dot" aria-hidden="true">· </span><strong>{profile.institution}</strong></span></span></p>
         <div className="hero-actions flex flex-wrap items-center gap-3"><ResumeLink><Icon name="download" />Resume</ResumeLink><a href="#full-stack" className="button button-secondary">Explore my work</a></div>
         <div className="hero-socials flex items-center gap-6"><a href={profile.github} className="social-link"><Icon name="github" />GitHub</a><a href={profile.linkedin} className="social-link"><Icon name="linkedin" />LinkedIn</a></div>
       </div>

@@ -273,7 +273,6 @@ export const projects: Project[] = [
     highlight: 'Structured extraction with efficient fine-tuning.',
     year: '2025',
     role: 'Machine learning developer',
-    repository: 'https://github.com/Rahul1227/ScoreResume',
     visual: 'scoreresume',
     featured: false,
     caseStudy: {
@@ -526,7 +525,6 @@ export const projects: Project[] = [
     year: '2024',
     role: 'Frontend developer',
     repository: 'https://github.com/Rahul1227/Food-Panda',
-    live: 'https://food-panda-3fc3f.web.app/',
     visual: 'food-panda',
     featured: false,
     caseStudy: {

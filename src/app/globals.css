@@ -22,7 +22,6 @@ button:disabled { cursor: default; }
 ::selection { color: #0a0a0a; background: #64d2ff; }
 :focus-visible { outline: 2px solid #64d2ff; outline-offset: 5px; border-radius: 4px; }
 main:focus, section[tabindex]:focus { outline: none; }
-section[id] { scroll-margin-top: 110px; }
 h1, h2, h3, h4, p { margin: 0; }
 svg { flex-shrink: 0; }
 .page-container { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
@@ -328,7 +327,7 @@ details[open] .details-toggle { transform: rotate(45deg); }
 .case-contents > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; color: #9292a1; }
 .case-contents > a:hover { color: #64d2ff; }
 .case-prose { max-width: 800px; }
-.case-section { margin-bottom: 60px; scroll-margin-top: 120px; }
+.case-section { margin-bottom: 60px; }
 .case-section h2 { font-size: 30px; line-height: 1.2; letter-spacing: -.035em; font-weight: 550; margin-bottom: 20px; }
 .case-section > p, .case-section li { color: #aaaab8; font-size: 1rem; line-height: 1.9; }
 .case-section ul { list-style: disc; padding-left: 20px; }

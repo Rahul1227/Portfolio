@@ -91,9 +91,8 @@ export default function RahulverseSplash() {
       const Audio = window.AudioContext;
       if (Audio && remaining > 120) {
         context.current = new Audio();
-        // Autoplay may leave the context suspended. In that case the sound
-        // control or a pointer gesture starts it without a blocked resume.
-        if (context.current.state === 'running') startSound();
+        // A new context may start suspended even when the browser allows autoplay.
+        startSound();
       }
     } catch { /* Unsupported audio must never delay entry. */ }
 
@@ -118,7 +117,7 @@ export default function RahulverseSplash() {
   return <>
     <div ref={overlay} className="rahulverse-splash" role="dialog" aria-modal="true" aria-labelledby="rahulverse-title" aria-describedby="rahulverse-description" tabIndex={-1}
       onAnimationEnd={event => { if (event.target === event.currentTarget && event.animationName.startsWith('rahulverse-exit')) finish(); }}
-      onPointerDown={event => { if (!(event.target as Element).closest('button')) startSound(); }}>
+      onClick={event => { if (!(event.target as Element).closest('button')) startSound(); }}>
       <div className="rahulverse-header" aria-hidden="true"><div className="arcade-player">PLAYER 1<span className="arcade-lives"><i /><i /><i /></span></div><span>RAHUL YADAV<br />PORTFOLIO LOADING</span></div>
       <div className="arcade-stars" aria-hidden="true" />
       <div className="arcade-world" aria-hidden="true"><svg viewBox="0 0 640 160" preserveAspectRatio="none" shapeRendering="crispEdges"><path d="M0 160V100h32V84h32V68h32V52h32V36h32v16h32v16h32v16h32v32h32v16h32v-16h32V84h32V68h32V36h32V20h32v16h32v16h32v32h32v16h32v32h32v28H0Z" fill="#231e4c" /><path d="M0 160v-28h40v-16h40v16h40v-16h40v-16h40v16h40v16h40v-16h40v-16h40v16h40v-16h40v16h40v16h40v-16h40v16h40v28H0Z" fill="#39265c" /></svg><div className="arcade-floor" /></div>
