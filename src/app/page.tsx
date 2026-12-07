@@ -8,7 +8,7 @@ import ProjectCard from '@/components/project-card';
 import ResearchCard from '@/components/research-card';
 import { ResumeLink } from '@/components/resume';
 import { Icon } from '@/components/icons';
-import { siteOrigin } from '@/lib/site';
+import { sitePath, siteUrl } from '@/lib/site';
 import { homeDescription, homeTitle, pageMetadata } from '@/lib/seo';
 import DisciplineScene from '@/components/discipline-scene';
 import WhyHireMe from '@/components/why-hire-me';
@@ -23,7 +23,7 @@ const specializations: { id: Category; title: string; description: string; icon:
 ];
 
 export default function Home() {
-  const url = new URL('/', siteOrigin()).href;
+  const url = siteUrl('/');
   const profileData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -38,7 +38,7 @@ export default function Home() {
           '@id': `${url}#rahul-yadav`,
           name: profile.name,
           url,
-          image: new URL('/images/rahul-portrait.webp', url).href,
+          image: siteUrl('/images/rahul-portrait.webp'),
           description: profile.about,
           jobTitle: 'Software Engineer',
           sameAs: [profile.github, profile.linkedin],
@@ -111,7 +111,7 @@ export default function Home() {
     <WhyHireMe />
 
     <section id="about" tabIndex={-1} className="section page-container about-section">
-      <div className="about-photo"><Image src="/images/rahul-portrait.webp" alt="Rahul Yadav in a blue suit" width={560} height={640} sizes="(max-width: 767px) 90vw, 350px" /></div>
+      <div className="about-photo"><Image src={sitePath('/images/rahul-portrait.webp')} alt="Rahul Yadav in a blue suit" width={560} height={640} sizes="(max-width: 767px) 90vw, 350px" /></div>
       <div className="about-copy"><h2>About</h2><p>{profile.about}</p><a href={`mailto:${profile.email}`} className="text-link">Get in touch</a></div>
     </section>
 

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { siteOrigin, isIndexableSite } from '../src/lib/site.ts';
+import { siteOrigin, isIndexableSite, sitePath, siteUrl } from '../src/lib/site.ts';
 
 test('canonical origin and indexing policy agree across local, production, and preview builds', (context) => {
-  const keys = ['NODE_ENV', 'NEXT_PUBLIC_SITE_URL', 'VERCEL_ENV', 'VERCEL_PROJECT_PRODUCTION_URL'];
+  const keys = ['NODE_ENV', 'NEXT_PUBLIC_SITE_URL', 'NEXT_PUBLIC_BASE_PATH', 'VERCEL_ENV', 'VERCEL_PROJECT_PRODUCTION_URL'];
   const original = Object.fromEntries(keys.map(key => [key, process.env[key]]));
   context.after(() => {
     for (const key of keys) {
@@ -36,4 +36,10 @@ test('canonical origin and indexing policy agree across local, production, and p
   process.env.NEXT_PUBLIC_SITE_URL = 'https://www.example.com';
   process.env.NODE_ENV = 'development';
   assert.equal(isIndexableSite(), false);
+
+  process.env.NEXT_PUBLIC_SITE_URL = 'https://rahul1227.github.io';
+  process.env.NEXT_PUBLIC_BASE_PATH = '/Portfolio';
+  assert.equal(sitePath('/images/avatar-poster.webp'), '/Portfolio/images/avatar-poster.webp');
+  assert.equal(siteUrl('/'), 'https://rahul1227.github.io/Portfolio/');
+  assert.equal(siteUrl('/projects/aarambh/'), 'https://rahul1227.github.io/Portfolio/projects/aarambh/');
 });

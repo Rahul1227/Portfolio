@@ -6,7 +6,7 @@ import StructuredData from '@/components/structured-data';
 import { profile } from '@/content/profile';
 import { getProjectBySlug, getPublishedProjects, getRelatedProjects } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
-import { projectPath, siteOrigin } from '@/lib/site';
+import { projectPath, siteUrl } from '@/lib/site';
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = await getProject(params);
   const { caseStudy, environment, live, repository, role, slug, stack, summary, title, visual, year } = project;
-  const home = new URL('/', siteOrigin()).href;
-  const url = new URL(projectPath(slug), home).href;
+  const home = siteUrl('/');
+  const url = siteUrl(projectPath(slug));
   const sections = [
     { id: 'problem', label: 'Problem', content: <p>{caseStudy.problem}</p> },
     { id: 'solution', label: 'Solution', content: <p>{caseStudy.solution}</p> },

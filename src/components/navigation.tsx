@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { navigation } from '@/lib/site';
+import { navigation, sitePath } from '@/lib/site';
 
 export default function Navigation() {
   const pathname = usePathname();
@@ -43,7 +43,7 @@ export default function Navigation() {
   }, []);
 
   const links = navigation.map(item => <a
-    key={item.id} href={`/#${item.id}`}
+    key={item.id} href={sitePath(`/#${item.id}`)}
     aria-current={pathname === '/' && active === item.id ? 'location' : undefined}
     className={`nav-link ${pathname === '/' && active === item.id ? 'is-active' : ''}`}
     onClick={event => {

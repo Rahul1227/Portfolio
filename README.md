@@ -81,14 +81,14 @@ Browser tests use installed Chrome by default. CI sets `PORTFOLIO_TEST_BROWSER=c
 
 ## Deploy
 
-Deploy the contents of `out/` to a static host. The included `vercel.json` selects Vercel's **Other** framework preset, uses `npm run build`, and publishes `out/` with static routing and security headers. Point the Vercel project root at this folder. The deployed site consists of prebuilt HTML, JavaScript, styles, and assets. Node.js is used for development, the build, and optional local preview.
+GitHub Actions deploys `out/` to [rahulydv.com.np](https://rahulydv.com.np/) on pushes to `main`. The workflow reads the public origin and base path from the repository's Pages settings. The deployed site consists of prebuilt HTML, JavaScript, styles, and assets. Node.js is used for development, the build, and optional local preview.
 
-Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin before building. Canonical URLs, the sitemap, and indexing directives use that setting. Keep preview deployments protected and `noindex`. After deployment, verify the domain in Google Search Console and submit `/sitemap.xml`. Use URL Inspection to check the homepage and a published case study. [Google sitemap submission guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#submit)
+Verify the custom domain in Google Search Console and submit `https://rahulydv.com.np/sitemap.xml`. Use URL Inspection to check the homepage and a published case study. [Google sitemap submission guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#submit)
 
-The included `.github/workflows/ci.yml` assumes this folder is the repository root. For a parent monorepo, adjust workflow paths to `portfolia`.
+For a different static host, set `NEXT_PUBLIC_SITE_URL` to its HTTPS origin and set `NEXT_PUBLIC_BASE_PATH` only if the site is served from a subdirectory. Keep preview deployments protected and `noindex`. The optional `vercel.json` selects Vercel's **Other** framework preset and publishes `out/`.
 
 Before public release, review the four supplied résumé PDFs for desired public contact information and outdated/inconsistent claims; review confidential internship descriptions; confirm external live links; configure the final domain; and perform the real-device checks in [the release runbook](docs/release-runbook.md). No public deployment or DNS change has been made by this local build.
 
-The build hashes inline hydration scripts for each page's Content Security Policy. The policy allows dynamic inline styles used by existing components. Vercel response headers add framing protection and HTTPS enforcement. On another host, apply the response headers from `vercel.json` and preserve the build-generated HTML as served.
+The build hashes inline hydration scripts for each page's Content Security Policy. This policy is in the HTML and applies on GitHub Pages. The response headers in `vercel.json` apply on Vercel and are available as a reference for other hosts that support custom headers.
 
 The development plan is preserved at [PLAN.md](PLAN.md). Apple design guidance and the source/visual review are documented in [the design review](docs/apple-design-review.md). Verification results and remaining device limitations are recorded in [verification](docs/verification.md).

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { profile } from '@/content/profile';
+import { siteUrl } from '@/lib/site';
 
 export const homeTitle = 'Rahul Yadav | Full-Stack, Blockchain & AI Engineer';
-export const homeDescription = 'Rahul Yadav is an IIT Roorkee M.Tech student building MERN stack applications, Solidity smart contracts, and AI/ML systems. Explore his engineering projects and research.';
+export const homeDescription = 'Rahul Yadav is pursuing a master’s in computer science and engineering at IIT Roorkee. Explore his MERN, Solidity, and AI/ML projects.';
 export const socialImage = {
   url: '/opengraph-image.png',
   width: 1200,
@@ -12,19 +13,21 @@ export const socialImage = {
 
 export function pageMetadata(title: string, description: string, pathname: string): Metadata {
   const socialTitle = pathname === '/' ? title : `${title} | ${profile.name}`;
+  const url = siteUrl(pathname);
+  const image = { ...socialImage, url: siteUrl(socialImage.url) };
   return {
     title: pathname === '/' ? { absolute: title } : title,
     description,
-    alternates: { canonical: pathname },
+    alternates: { canonical: url },
     openGraph: {
       type: 'website',
       locale: 'en_IN',
       siteName: profile.name,
       title: socialTitle,
       description,
-      url: pathname,
-      images: [socialImage],
+      url,
+      images: [image],
     },
-    twitter: { card: 'summary_large_image', title: socialTitle, description, images: [socialImage] },
+    twitter: { card: 'summary_large_image', title: socialTitle, description, images: [image] },
   };
 }
