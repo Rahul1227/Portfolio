@@ -8,7 +8,7 @@ import { Icon } from './icons';
 let pendingResumeTrigger: HTMLElement | null = null;
 
 export function ResumeLink({ children = 'Resume', className = 'button button-primary' }: { children?: React.ReactNode; className?: string }) {
-  return <a href="/resume" className={className} onClick={event => {
+  return <a href="/resume/" className={className} onClick={event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     pendingResumeTrigger = event.currentTarget;

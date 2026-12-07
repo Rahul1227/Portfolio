@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import type { Project } from '@/content/types';
+import { projectPath } from '@/lib/site';
 import { Icon } from './icons';
 import ProjectRow from './project-row';
 import { ProjectVisual } from './project-visual';
@@ -12,7 +14,9 @@ export default function ProjectCard({ project, reverse = false }: { project: Pro
       cover={<ProjectVisual kind={project.visual} />}
       summary={<>
         <p className="project-row-year">{year}</p>
-        <h3 id={`${id}-title`}>{title}</h3>
+        <h3 id={`${id}-title`}>
+          <Link href={projectPath(project.slug)} className="project-case-link" prefetch={false}>{title}</Link>
+        </h3>
         <p className="project-row-intro">{summary}</p>
       </>}>
       <div className="project-row-part project-row-overview">

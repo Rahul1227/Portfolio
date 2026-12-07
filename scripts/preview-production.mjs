@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../', import.meta.url));
 const next = require.resolve('next/dist/bin/next');
-const env = { ...process.env, PORTFOLIO_AUDIT_BUILD: '1', NODE_ENV: 'production' };
+const env = { ...process.env, NODE_ENV: 'production' };
 
 function run(args) {
   return new Promise((resolve, reject) => {
@@ -18,8 +18,9 @@ function run(args) {
 try {
   await run(['scripts/validate-content.mjs']);
   await run([next, 'build', '--webpack']);
+  await run(['scripts/harden-static-export.mjs']);
   console.log('\nAudit this production build at http://127.0.0.1:3100 (development stays on port 3000).\n');
-  await run([next, 'start', '--hostname', '127.0.0.1', '--port', '3100']);
+  await run(['scripts/serve-static.mjs', '3100']);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

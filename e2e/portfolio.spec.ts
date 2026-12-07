@@ -7,6 +7,9 @@ const navLabels = ['Home', 'Internships', 'Full Stack', 'Blockchain', 'AI/ML', '
 test('every published project appears once and its details open in place', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  await expect(page.locator('.rahulverse-splash')).toHaveCount(0);
+  await expect(page.locator('.playful-experience')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('#main')).toHaveJSProperty('inert', false);
   const published = projects.filter(project => project.editorialStatus === 'published');
   const cards = page.locator('.domain-section .project-card');
   await expect(cards).toHaveCount(published.length);
@@ -19,7 +22,9 @@ test('every published project appears once and its details open in place', async
     const project = published.find(project => project.slug === slug)!;
     const card = page.locator(`#project-${slug}`);
     const toggle = card.getByRole('button', { name: `Details: ${project.title}` });
+    await toggle.scrollIntoViewIfNeeded();
     await toggle.focus();
+    await expect(toggle).toBeFocused();
     await toggle.press('Enter');
     await expect(card.getByRole('heading', { name: project.highlight })).toBeVisible();
     await expect(card.getByRole('button', { name: `Show cover: ${project.title}` })).toHaveAttribute('aria-expanded', 'true');
@@ -183,14 +188,25 @@ test('primary navigation retains order and reaches the requested section', async
   expect(noOverflow).toBe(true);
 });
 
-test('old project links redirect to the matching card and survive refresh', async ({ page, request }) => {
-  const response = await request.get('/projects/aarambh', { maxRedirects: 0 });
-  expect(response.status()).toBe(308);
-  expect(response.headers().location).toBe('/#project-aarambh');
-  await page.goto('/projects/aarambh');
-  await expect(page).toHaveURL(/#project-aarambh$/);
-  await expect(page.locator('#project-aarambh')).toBeInViewport();
+test('published case studies have crawlable links, unique metadata and direct entry', async ({ page, request }) => {
+  const path = '/projects/aarambh/';
+  const response = await request.get(path, { maxRedirects: 0 });
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain('<title>Aarambh Case Study | Rahul Yadav</title>');
+  expect(html).toMatch(/<link rel="canonical" href="https?:\/\/[^"]+\/projects\/aarambh\/"\/>/);
+  expect(html).toContain('"@type":"Article"');
+
+  await page.goto('/');
+  const projectLink = page.locator('#project-aarambh').getByRole('link', { name: 'Aarambh' });
+  await expect(projectLink).toHaveAttribute('href', path);
+  await projectLink.click();
+  await expect(page).toHaveURL(/\/projects\/aarambh\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Aarambh' })).toBeVisible();
   await page.reload();
+  await expect(page.getByRole('heading', { name: 'Architecture' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to portfolio projects' }).click();
+  await expect(page).toHaveURL(/#project-aarambh$/);
   await expect(page.locator('#project-aarambh')).toBeInViewport();
 });
 
@@ -333,6 +349,10 @@ test('core navigation and PDFs remain available without JavaScript', async ({ br
     const project = page.locator('#project-researchbuddy');
     await expect(project.getByRole('heading', { name: 'Tech stack' })).toBeVisible();
     await expect(project.getByRole('link', { name: 'Source code' })).toBeVisible();
+    await project.getByRole('link', { name: 'ResearchBuddy', exact: true }).click();
+    await expect(page).toHaveURL(/\/projects\/researchbuddy\/$/);
+    await expect(page.getByRole('heading', { name: 'Engineering decisions' })).toBeVisible();
+    await page.getByRole('link', { name: 'Back to portfolio projects' }).click();
     await page.getByRole('link', { name: 'Resume', exact: true }).first().click();
     await expect(page).toHaveURL(/\/resume\/?$/);
     const pdfs = page.locator('a[href^="/resumes/"]');

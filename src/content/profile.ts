@@ -8,7 +8,7 @@ export const profile: Profile = {
   institution: 'IIT Roorkee',
   location: 'Roorkee, India',
   intro: 'I build full-stack applications, AI agents, and blockchain security tools — taking ideas from a first principle to a working product.',
-  about: 'I’m a Computer Science master’s student at IIT Roorkee. I’ve worked at Nethermind, EPAM Systems, and Timechain Labs, building web applications, AI agents, and blockchain security tools.',
+  about: 'I’m a full-stack developer and Computer Science master’s student at IIT Roorkee. At EPAM Systems, I worked as a MERN stack developer on a gym management application. As a blockchain developer, I worked on Bitcoin protocols at Timechain Labs and Ethereum smart contract analysis at Nethermind, where I also built an AI agent pipeline for audit reports.',
   email: 'rahulydv1227@gmail.com',
   github: 'https://github.com/Rahul1227',
   linkedin: 'https://www.linkedin.com/in/rahul-yadav1227',

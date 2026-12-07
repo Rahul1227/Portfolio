@@ -64,6 +64,8 @@
 
 .project-row-year { color: #b9c9a9; font-size: .8125rem; font-weight: 550; }
 .project-row-intro { max-width: 44ch; margin-top: 12px; color: #d5e0cb; }
+.project-case-link { text-decoration: underline; text-underline-offset: .16em; text-decoration-color: #637a51; }
+.project-case-link:hover { text-decoration-color: currentColor; }
 
 .project-row-toggle {
   display: inline-flex;

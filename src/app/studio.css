@@ -157,7 +157,7 @@ html:has(:target) :is(.discipline-grid, .project-grid, .research-grid, .educatio
 .domain-heading .eyebrow { color: #bacbaa; font-size: .75rem; }
 .domain-heading h2 { font-size: 28px; font-weight: 500; }
 .domain-symbol { color: #c4f46a; border-color: #455238; background: #1a2314; border-radius: 8px; }
-.domain-heading > p { color: #9fac96; }
+.domain-description { margin-top: 6px; max-width: 65ch; color: #a8b59e; line-height: 1.55; }
 .project-grid { gap: 24px; perspective: 1400px; }
 .project-card { border-color: #35402f; background: #11160f; border-radius: 12px; box-shadow: 0 5px 0 #10150d, 0 6px 0 #242f1c; }
 .project-card:hover { border-color: #72885c; }
@@ -201,6 +201,10 @@ html:has(:target) :is(.discipline-grid, .project-grid, .research-grid, .educatio
 .dialog-note { font-size: .8125rem; }.dialog-heading .eyebrow { color: #bacbaa; }
 .resume-directory-card, .architecture-node, .limitation-box { background: #12180f; border-color: #3c4932; }
 .detail-cover { border-color: #435036; border-radius: 12px; }.case-stack > span { background: #161e11; border-color: #445137; color: #bdcdb0; }
+.case-prose > .detail-cover { margin-bottom: 40px; }
+.case-section .architecture-flow { padding: 0; }
+.case-section .architecture-flow > li { margin: 0; }
+.case-related li p { margin-top: 6px; color: #a8b59e; line-height: 1.55; }
 @media (min-width: 1400px) { .hero-section { min-height: 760px; }.hero-art { margin-right: 0; } }
 @media (max-width: 1279px) { .discipline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1100px) {

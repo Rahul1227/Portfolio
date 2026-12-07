@@ -1,5 +1,13 @@
 import type { MetadataRoute } from 'next';
-import { siteOrigin } from '@/lib/site';
+import { getPublishedProjects } from '@/lib/content';
+import { isIndexableSite, projectPath, siteOrigin } from '@/lib/site';
+
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['/', '/resume'].map(path => ({ url: `${siteOrigin()}${path}`, changeFrequency: 'monthly' as const, priority: path === '/' ? 1 : 0.7 }));
+  if (!isIndexableSite()) return [];
+
+  const origin = siteOrigin();
+  const paths = ['/', '/resume/', ...getPublishedProjects().map(project => projectPath(project.slug))];
+  return paths.map(path => ({ url: new URL(path, origin).href }));
 }

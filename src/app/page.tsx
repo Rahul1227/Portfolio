@@ -9,25 +9,49 @@ import ResearchCard from '@/components/research-card';
 import { ResumeLink } from '@/components/resume';
 import { Icon } from '@/components/icons';
 import { siteOrigin } from '@/lib/site';
+import { homeDescription, homeTitle, pageMetadata } from '@/lib/seo';
 import DisciplineScene from '@/components/discipline-scene';
 import WhyHireMe from '@/components/why-hire-me';
+import StructuredData from '@/components/structured-data';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = pageMetadata(homeTitle, homeDescription, '/');
 
-const specializations: { id: Category; title: string; icon: 'code' | 'blockchain' | 'ai' }[] = [
-  { id: 'full-stack', title: 'Full-stack', icon: 'code' },
-  { id: 'blockchain', title: 'Blockchain', icon: 'blockchain' },
-  { id: 'ai-ml', title: 'AI & machine learning', icon: 'ai' },
+const specializations: { id: Category; title: string; description: string; icon: 'code' | 'blockchain' | 'ai' }[] = [
+  { id: 'full-stack', title: 'Full-stack and MERN development', description: 'Web applications built with MongoDB, Express, React, and Node.js, including REST APIs and real-time dashboards.', icon: 'code' },
+  { id: 'blockchain', title: 'Blockchain development', description: 'Solidity smart contracts, cross-chain messaging with Chainlink CCIP, and security tooling for Ethereum.', icon: 'blockchain' },
+  { id: 'ai-ml', title: 'AI engineering and machine learning', description: 'AI/ML projects in LLM agents, retrieval-augmented generation, recommendation systems, and multimodal modeling.', icon: 'ai' },
 ];
 
 export default function Home() {
-  const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: siteOrigin(), email: `mailto:${profile.email}`, sameAs: [profile.github, profile.linkedin], alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Kalinga Institute of Industrial Technology' }] };
+  const url = new URL('/', siteOrigin()).href;
+  const profileData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${url}#website`, url, name: profile.name },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${url}#profile`,
+        url,
+        isPartOf: { '@id': `${url}#website` },
+        mainEntity: {
+          '@type': 'Person',
+          '@id': `${url}#rahul-yadav`,
+          name: profile.name,
+          url,
+          image: new URL('/images/rahul-portrait.webp', url).href,
+          description: profile.about,
+          jobTitle: 'Software Engineer',
+          sameAs: [profile.github, profile.linkedin],
+        },
+      },
+    ],
+  };
   const projectSections = specializations.map(domain => ({
     ...domain,
     projects: getProjectsByCategory(domain.id).filter(project => project.primaryCategory === domain.id),
   }));
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
+    <StructuredData value={profileData} />
     <section id="home" tabIndex={-1} className="hero-section page-container">
       <div className="hero-copy">
         <div className="hero-eyebrow"><span className="small-rule" />SOFTWARE ENGINEER</div>
@@ -66,7 +90,10 @@ export default function Home() {
     {projectSections.map((domain, sectionIndex) => {
       const precedingRowCount = projectSections.slice(0, sectionIndex).reduce((total, section) => total + section.projects.length, 0);
       return <section key={domain.id} id={domain.id} tabIndex={-1} className={`section page-container domain-section domain-${domain.id}`}>
-        <div className="domain-heading"><div className="domain-symbol" aria-hidden="true"><Icon name={domain.icon} /></div><h2>{domain.title}</h2></div>
+        <div className="domain-heading">
+          <div className="domain-symbol" aria-hidden="true"><Icon name={domain.icon} /></div>
+          <div><h2>{domain.title}</h2><p className="domain-description">{domain.description}</p></div>
+        </div>
         <div className="project-grid project-rows">
           {domain.projects.map((project, rowIndex) => (
             <ProjectCard key={project.id} project={project} reverse={(precedingRowCount + rowIndex) % 2 === 1} />

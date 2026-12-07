@@ -13,6 +13,10 @@ export function isIndexableSite() {
   return protocol === 'https:' && !local && process.env.VERCEL_ENV !== 'preview' && process.env.NODE_ENV === 'production';
 }
 
+export function projectPath(slug: string) {
+  return `/projects/${slug}/`;
+}
+
 export const navigation = [
   { id: 'home', label: 'Home' },
   { id: 'internships', label: 'Internships' },

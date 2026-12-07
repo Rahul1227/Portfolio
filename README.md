@@ -25,21 +25,21 @@ For Lighthouse, use the production preview, which can run alongside development:
 npm run preview
 ```
 
-Wait for the build to finish, then audit **http://127.0.0.1:3100** in Chrome Incognito. The production preview uses the separate `.next-audit/` build folder. To save three mobile Lighthouse runs for the home page and résumé directory, run `npm run audit:performance` in another terminal. Reports are written to `.qa/lighthouse/`.
+Wait for the build to finish, then audit **http://127.0.0.1:3100** in Chrome Incognito. The preview serves the same `out/` static export used for deployment. To save three mobile Lighthouse runs for the home page and résumé directory, run `npm run audit:performance` in another terminal. Reports are written to `.qa/lighthouse/`.
 
 Localhost and preview deployments intentionally block indexing, so their SEO indexing checks will fail. Before publishing, set `NEXT_PUBLIC_SITE_URL` to your real HTTPS origin and rebuild. Vercel production deployments also support `VERCEL_PROJECT_PRODUCTION_URL` as a fallback when no explicit site URL is set; preview deployments stay noindex. Canonicals, sitemap, page robots metadata, and robots.txt use the same origin and indexing policy. No public domain is invented for local testing.
 
 ## What is included
 
 - Complete responsive landing page with floating navigation, internship experience, Full Stack, Blockchain, AI/ML, research interests, About, education, skills, and contact.
-- Eleven illustrated projects appear one per row, alternating the cover and summary on desktop and stacking them on narrow screens. Hover separates the cover and summary and reveals the project details and full tech stack. The Details button opens the panels by tap or keyboard. Two research cards retain their own findings views, and old project URLs redirect to their matching rows.
+- Eleven illustrated projects appear one per row, alternating the cover and summary on desktop and stacking them on narrow screens. Hover separates the cover and summary and reveals the project details and full tech stack. The Details button opens the panels by tap or keyboard. Published projects have standalone case studies at their existing project URLs.
 - Shared accessible résumé selection dialog, four supplied PDF versions, and a no-JavaScript `/resume` directory.
 - A persistent avatar portrait framed by silver/lime orbital rings, six dimensional capability tiles, and a sculpted pedestal. The hero shows MERN, AI/ML, Blockchain, Web3, Research, and Problem Solving; smaller screens use a separate labeled tray. Capable desktops progressively load one lightweight WebGL scene after idle; mobile, reduced-motion, and data-saving visitors retain the CSS sculpture. Animation pauses offscreen and in hidden tabs. No avatar model is downloaded.
 - A charcoal/lime visual system with self-hosted Space Grotesk and DM Sans variable fonts, four interactive discipline studies, dimensional project panels, and responsive layouts. Full Stack reveals application layers, Blockchain creates a second linked block, AI assembles a cute bot from a chip, and Research reveals books and a bubbling flask. Hover and keyboard focus share the effects; reduced motion removes animated transitions.
 - An interactive “Why hire me?” playground with four selectable strengths and supporting evidence, a rotatable 3D assembly, exploration progress, reset, and résumé/contact actions.
 - A full-body SVG companion bot that follows scrolling, looks toward the pointer, waves and jumps, lies down after two seconds without scrolling, and wakes smoothly when scrolling resumes. Sweating starts after three seconds of sustained fast scrolling. The bot stays visible without WebGL or model downloads and respects reduced motion.
 - Native scrolling with one-shot intersection reveals, pointer-driven card tilt, and a reading progress indicator. JavaScript never intercepts wheel/touch scrolling. Reduced-motion and no-JavaScript visitors can read all content immediately.
-- Conceptual workflow illustrations, reusable captioned video support, project-specific social previews, sitemap, robots policy, security headers, validation, automated browser tests, and CI configuration.
+- Conceptual workflow illustrations, reusable captioned video support, page-specific social metadata with a shared preview image, sitemap, robots policy, security headers, validation, automated browser tests, and CI configuration.
 - No database, account system, visitor analytics, contact form service, or external runtime API dependencies.
 
 ## Content and assets
@@ -81,12 +81,14 @@ Browser tests use installed Chrome by default. CI sets `PORTFOLIO_TEST_BROWSER=c
 
 ## Deploy
 
-The recommended target is Vercel with **this folder as the project root**, install command `npm ci`, build command `npm run build`, and the Next.js framework preset. This is a normal Next deployment with prerendered portfolio routes, not a static export. The image optimizer is used; no custom backend is required.
+Deploy the contents of `out/` to a static host. The included `vercel.json` selects Vercel's **Other** framework preset, uses `npm run build`, and publishes `out/` with static routing and security headers. Point the Vercel project root at this folder. The deployed site consists of prebuilt HTML, JavaScript, styles, and assets. Node.js is used for development, the build, and optional local preview.
 
-Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin and rebuild. Localhost defaults are deliberately `noindex`; production canonical URLs, sitemap, and indexing policy use that setting. Keep preview deployments protected/noindex. If this folder is extracted into its own repository, its included `.github/workflows/ci.yml` runs from that repository root; for a parent monorepo, adjust workflow paths to `portfolia`.
+Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin before building. Canonical URLs, the sitemap, and indexing directives use that setting. Keep preview deployments protected and `noindex`. After deployment, verify the domain in Google Search Console and submit `/sitemap.xml`. Use URL Inspection to check the homepage and a published case study. [Google sitemap submission guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#submit)
+
+The included `.github/workflows/ci.yml` assumes this folder is the repository root. For a parent monorepo, adjust workflow paths to `portfolia`.
 
 Before public release, review the four supplied résumé PDFs for desired public contact information and outdated/inconsistent claims; review confidential internship descriptions; confirm external live links; configure the final domain; and perform the real-device checks in [the release runbook](docs/release-runbook.md). No public deployment or DNS change has been made by this local build.
 
-Security headers use a self-hosted asset policy. Inline scripts/styles remain allowed for Next hydration and dynamic positioning; a strict nonce policy would add request-time rendering and is not claimed here. No `unsafe-eval` is enabled in production. Revalidate the CSP if new remote media, embeds, workers, or services are added.
+The build hashes inline hydration scripts for each page's Content Security Policy. The policy allows dynamic inline styles used by existing components. Vercel response headers add framing protection and HTTPS enforcement. On another host, apply the response headers from `vercel.json` and preserve the build-generated HTML as served.
 
 The development plan is preserved at [PLAN.md](PLAN.md). Apple design guidance and the source/visual review are documented in [the design review](docs/apple-design-review.md). Verification results and remaining device limitations are recorded in [verification](docs/verification.md).
