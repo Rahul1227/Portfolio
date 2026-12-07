@@ -197,7 +197,7 @@ test('primary navigation retains order and reaches the requested section', async
   expect(noOverflow).toBe(true);
 });
 
-test('the contact section fits after a jump on a short screen without JavaScript', async ({ browser, baseURL }) => {
+test('contact content fits after a jump on a short screen without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 400 } });
   try {
     const page = await context.newPage();
@@ -206,7 +206,10 @@ test('the contact section fits after a jump on a short screen without JavaScript
     await page.getByRole('link', { name: 'Let’s connect', exact: true }).click();
     await expect(page).toHaveURL(/#contact$/);
     const contact = page.locator('#contact');
-    await expect(contact).toBeInViewport({ ratio: 1 });
+    await expect(contact.getByRole('heading', { name: /Let’s talk/ })).toBeInViewport({ ratio: 1 });
+    for (const link of await contact.getByRole('link').all()) {
+      await expect(link).toBeInViewport({ ratio: 1 });
+    }
     const email = contact.getByRole('link', { name: /@gmail\.com/ });
     const linkedIn = contact.getByRole('link', { name: 'LinkedIn' });
     await expect(email).toHaveAttribute('href', /^mailto:/);

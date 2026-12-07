@@ -26,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}><body>
     <RahulverseSplash />
     <a href="#main" className="skip-link">Skip to content</a>
-    <Suspense fallback={null}><Navigation /></Suspense>
+    <Navigation />
     <main id="main" tabIndex={-1}>{children}</main>
     <Suspense fallback={null}><ScrollExperience /></Suspense>
     <Suspense fallback={null}><PlayfulExperience /></Suspense>
